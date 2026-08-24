@@ -1,0 +1,51 @@
+# Hauntomation button configuration
+#
+# Each entry maps a Stream Deck key (0-indexed) to a relay action.
+#
+# Fields:
+#   key       - Stream Deck key index (0 = top-left on a 5-key mini, etc.)
+#   label     - Text label shown on the button (optional)
+#   relay     - Relay channel to control (1–4)
+#   action    - "toggle" | "momentary" | "on" | "off"
+#               toggle    - each press flips the relay state
+#               momentary - relay ON while held, OFF on release
+#               on        - always turn ON when pressed
+#               off       - always turn OFF when pressed
+#   color_on  - Button background color when relay is ON  [R, G, B]
+#   color_off - Button background color when relay is OFF [R, G, B]
+
+buttons:
+  - key: 0
+    label: "Fog\nMachine"
+    relay: 1
+    action: toggle
+    color_on:  [255, 120,   0]
+    color_off: [ 30,  30,  30]
+
+  - key: 1
+    label: "Strobe\nLight"
+    relay: 2
+    action: toggle
+    color_on:  [255, 255, 255]
+    color_off: [ 30,  30,  30]
+
+  - key: 2
+    label: "Scare\nActor"
+    relay: 3
+    action: momentary
+    color_on:  [255,   0,   0]
+    color_off: [ 80,   0,   0]
+
+  - key: 3
+    label: "Ambient\nLights"
+    relay: 4
+    action: toggle
+    color_on:  [  0, 200, 100]
+    color_off: [ 30,  30,  30]
+
+  - key: 4
+    label: "ALL\nOFF"
+    relay: null
+    action: all_off
+    color_on:  [200,   0,   0]
+    color_off: [200,   0,   0]
